@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JaceUAE Projects </title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --card-bg: #f9f9f9;
+            --accent-color: #007bff;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --accent-color: #3792ff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #ccc;
+            margin-bottom: 30px;
+        }
+
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 34px;
+            position: relative;
+            width: 60px;
+        }
+
+        .theme-switch input { display: none; }
+
+        .slider {
+            background-color: #ccc;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: #fff;
+            bottom: 4px;
+            content: "";
+            height: 26px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 26px;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: var(--accent-color); }
+        input:checked + .slider:before { transform: translateX(26px); }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #ddd;
+        }
+
+        .project-info {
+            padding: 15px;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            margin: 0 0 10px 0;
+            color: var(--accent-color);
+        }
+
+        .project-detail {
+            font-size: 0.9rem;
+            margin: 5px 0;
+        }
+
+        .label { font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Jace Projects</h1>
+    <div class="theme-switch-wrapper">
+        <span style="margin-right: 10px;">Dark Mode</span>
+        <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider"></div>
+        </label>
+    </div>
+</header>
+
+<div class="projects-grid" id="projects-container">
+    <!-- Projects will be injected here -->
+</div>
+
+<script>
+    const projects = [
+        { name: "DUBAI HILLS INDOOR COASTER", loc: "UNITED ARAB EMIRATES", product: "Kalzip Standing Seam System", img: "DXBHILLS.jpg" },
+        { name: "AL WASL PLAZA EXPO 2020", loc: "DUBAI, UAE", product: "Tseam Standing Seam System And Uhpc Panel", img: "ALWASL.jpeg" },
+        { name: "ABUDHABI MID FIELD AIRPORT CAR PARK", loc: "UAE", product: "Tseam Standing Seam System", img: "abudhabimid.jpeg" },
+        { name: "CREEK SIDE ROOF, MBR LIBRARY", loc: "DUBAI", product: "Standing Seam Roofing By Arabian Profiles", img: "creeksideroof.jpg" },
+        { name: "EXPO 2020 OPERATION CENTER", loc: "DUBAI, UAE", product: "Ksd 1000 Fl Quadcore Panels By Kingspan", img: "expo2020.jpeg" },
+        { name: "EMIRATES GOLF CLUB", loc: "DUBAI, UAE", product: "Concealed Panels By Kingspan", img: "emigolfclub.jpeg" },
+        { name: "AMITY SCHOOL", loc: "ABUDHABI, UAE", product: "Kingzip Standing Seam System By Kingspan", img: "amity.jpeg" },
+        { name: "LULU SILICON OASIS", loc: "DUBAI, UAE", product: "Aegis 70 Standing Seam System By Arco", img: "lulusilcon.jpeg" },
+        { name: "RUSSIAN PAVILION EXPO 2020", loc: "UAE", product: "Liner Decking By Tssc", img: "russiaexpo.jpeg" },
+        { name: "INFOSYS SDB 3 & SDB 5", loc: "PUNE, INDIA", product: "Kalzip Standing Seam System", img: "sdb3.jpg" },
+        { name: "AL HABTOOR TENNIS COURT", loc: "DUBAI, UAE", product: "Kingzip Standing Seam System", img: "habt.png" },
+        { name: "FUJAIRAH AIRPORT HANGER", loc: "UAE", product: "Tseam Standing Seam System", img: "jugair.jpeg" },
+        { name: "MEDIA ZONE DEVELOPMENT", loc: "ABUDHABI, UAE", product: "Kingzip Standing Seam System", img: "medz.jpeg" },
+        { name: "CHENNAI INTERNATIONAL AIRPORT", loc: "INDIA", product: "Kalzip Standing Seam System", img: "chenair.jpg" },
+        { name: "AL AMAL PSYCHIATRIC HOSPITAL", loc: "DUBAI, UAE", product: "Kingzip Standing Seam System", img: "alamal.jpeg" },
+        { name: "MOTION GATE PARK SHREK RIDE", loc: "DUBAI, UAE", product: "Kingzip Standing Seam System", img: "mgate.jpeg" },
+        { name: "RAJ BHOJ INTERNATIONAL AIRPORT", loc: "BHOPAL, INDIA", product: "Kalzip Standing Seam System", img: "rajair.png" },
+        { name: "RAIPUR AIRPORT", loc: "INDIA", product: "Kalzip Standing Seam System", img: "raiair.jpeg" },
+        { name: "SURAT AIRPORT", loc: "GUJRAT, INDIA", product: "Kalzip Standing Seam System", img: "suratair.png" },
+        { name: "INDORE AIRPORT", loc: "INDIA", product: "Kalzip Standing Seam System", img: "indore.jpeg" },
+        { name: "GOA INTERNATIONAL AIRPORT", loc: "INDIA", product: "Kalzip Standing Seam System", img: "goa.jpeg" },
+        { name: "AHMEDABAD INTERNATIONAL AIRPORT", loc: "INDIA", product: "Kalzip Standing Seam System", img: "ahe.jpeg" }
+    ];
+
+    const container = document.getElementById('projects-container');
+    const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+
+    // Load Projects
+    projects.forEach(project => {
+        const card = document.createElement('div');
+        card.className = 'project-card';
+        card.innerHTML = `
+            <img src="${project.img}" alt="${project.name}" class="project-image" onerror="this.src=''">
+            <div class="project-info">
+                <h3 class="project-title">${project.name}</h3>
+                <p class="project-detail"><span class="label">Location:</span> ${project.loc}</p>
+                <p class="project-detail"><span class="label">Product:</span> ${project.product}</p>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+
+    // Dark/Light Mode Logic
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+        }    
+    }
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>
